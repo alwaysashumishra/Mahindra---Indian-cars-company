@@ -1,0 +1,230 @@
+export const CITY_RATES = [
+  { id: 'delhi', name: 'New Delhi', rtoPct: 0.10, insurancePct: 0.042, evRtoPct: 0.00 },
+  { id: 'mumbai', name: 'Mumbai', rtoPct: 0.12, insurancePct: 0.045, evRtoPct: 0.00 },
+  { id: 'bengaluru', name: 'Bengaluru', rtoPct: 0.18, insurancePct: 0.045, evRtoPct: 0.00 },
+  { id: 'jaipur', name: 'Jaipur', rtoPct: 0.11, insurancePct: 0.041, evRtoPct: 0.00 },
+  { id: 'hyderabad', name: 'Hyderabad', rtoPct: 0.14, insurancePct: 0.043, evRtoPct: 0.00 },
+  { id: 'pune', name: 'Pune', rtoPct: 0.12, insurancePct: 0.044, evRtoPct: 0.00 },
+];
+
+export const VEHICLE_DETAILS = {
+  'thar-roxx': {
+    drivingVideo: '/videos/thar-roxx-driving.mp4',
+    interiorImage: '/images/interiors/interior-offroad.jpg',
+    interiorCaption: 'Twin 10.25" floating cockpit, ventilated leatherette seats, panoramic skyroof & tactile 4XPLOR terrain dial.',
+    interiorHighlights: ['Panoramic Skyroof', 'Dual 10.25" Screens', 'Harman Kardon 9-Speaker', 'Ventilated Front Seats'],
+    exShowroomLakh: 12.99,
+    variants: [
+      { name: 'MX1 Petrol MT', exShowroom: 12.99 },
+      { name: 'MX3 Diesel AT', exShowroom: 15.99 },
+      { name: 'AX5L 4X4 Diesel AT', exShowroom: 21.09 },
+      { name: 'AX7L 4X4 Diesel AT', exShowroom: 23.09 },
+    ],
+    features: [
+      { title: '4XPLOR Terrain Modes', desc: 'Snow, Sand & Mud drive programs with CrawlSmart and IntelliTurn.', icon: 'Mountain' },
+      { title: 'Level 2 ADAS Suite', desc: 'Adaptive cruise, lane keep assist, AEB & 360° surround camera.', icon: 'Shield' },
+      { title: 'M_GLYDE Body-on-Frame', desc: 'Next-gen ladder chassis tuned for plush highway stability.', icon: 'Compass' },
+      { title: '650 mm Water Wading', desc: 'High approach and departure angles engineered for raw trails.', icon: 'Waves' },
+      { title: 'Harman Kardon Audio', desc: '9-speaker studio-tuned surround system with QuantumLogic.', icon: 'Volume2' },
+      { title: '6 Airbags & ESP', desc: '5-star BNCAP structural protection across every row.', icon: 'Lock' },
+    ],
+  },
+  'be-6': {
+    drivingVideo: '/videos/be-6-driving.mp4',
+    interiorImage: '/images/interiors/interior-electric.jpg',
+    interiorCaption: 'Fighter-jet cockpit spine, sweeping dual-screen glass deck, ambient-lit skyroof & sculpted sport seating.',
+    interiorHighlights: ['Race-Inspired Spine', 'Augmented Reality HUD', 'Infinity Ambient Glass Roof', '16-Speaker Dolby Atmos'],
+    exShowroomLakh: 18.90,
+    variants: [
+      { name: 'Pack One (59 kWh)', exShowroom: 18.90 },
+      { name: 'Pack Two (59 kWh)', exShowroom: 21.90 },
+      { name: 'Pack Three Select (59 kWh)', exShowroom: 24.50 },
+      { name: 'Pack Three (79 kWh)', exShowroom: 26.90 },
+    ],
+    features: [
+      { title: '175 kW DC Fast Charge', desc: '20% to 80% in just 20 minutes on any public supercharger.', icon: 'Zap' },
+      { title: '683 km MIDC Range', desc: '79 kWh LFP blade battery backed by lifetime warranty.', icon: 'BatteryCharging' },
+      { title: '0–100 in 6.7 Seconds', desc: '286 PS & 380 Nm instant rear-wheel-drive electric thrust.', icon: 'Gauge' },
+      { title: 'MAIA AI Cockpit', desc: 'Qualcomm Snapdragon 8295 powered connected intelligence.', icon: 'Cpu' },
+      { title: 'Level 2+ ADAS', desc: '5-radar, 1-vision autonomous safety with auto park assist.', icon: 'Shield' },
+      { title: 'Adaptive Suspension', desc: 'Semi-active damping adapts in milliseconds to road texture.', icon: 'Sliders' },
+    ],
+  },
+  'xev-9e': {
+    drivingVideo: null,
+    interiorImage: '/images/interiors/interior-electric.jpg',
+    interiorCaption: 'Coast-to-coast triple 12.3" OLED-style glass cockpit with whisper-quiet laminated acoustic cabin.',
+    interiorHighlights: ['Triple 12.3" Cinemascope', 'VisionX AR HUD', '16-Speaker Harman Kardon', 'Lounge Rear Comfort'],
+    exShowroomLakh: 21.90,
+    variants: [
+      { name: 'Pack One (59 kWh)', exShowroom: 21.90 },
+      { name: 'Pack Two (59 kWh)', exShowroom: 24.90 },
+      { name: 'Pack Three Select (59 kWh)', exShowroom: 27.90 },
+      { name: 'Pack Three (79 kWh)', exShowroom: 30.50 },
+    ],
+    features: [
+      { title: '656 km Certified Range', desc: 'Flagship 79 kWh INGLO battery pack for effortless grand touring.', icon: 'BatteryCharging' },
+      { title: 'Triple-Screen Cockpit', desc: '43-inch combined edge-to-edge panoramic glass display.', icon: 'Monitor' },
+      { title: '175 kW Supercharging', desc: '20–80% topped up in 20 minutes flat with thermal control.', icon: 'Zap' },
+      { title: 'Dolby Atmos 1400W', desc: 'Concert-hall acoustics calibrated inside a silent EV cabin.', icon: 'Volume2' },
+      { title: 'AutoPark & 360° Cam', desc: 'Autonomous parallel & perpendicular parking via mobile app.', icon: 'Compass' },
+      { title: '7 Airbags & BNCAP 5★', desc: 'Ultra-high-strength boron steel electric safety cell.', icon: 'Shield' },
+    ],
+  },
+  'scorpio-n': {
+    drivingVideo: '/videos/scorpio-n-driving.mp4',
+    interiorImage: '/images/interiors/interior-flagship.jpg',
+    interiorCaption: 'Rich dark leatherette cockpit, commanding high seating position, electric sunroof & Sony 3D surround sound.',
+    interiorHighlights: ['Commanding 7-Seater', 'Sony 12-Speaker 3D Audio', 'Dual-Zone Climate', 'Adrenox Connected'],
+    exShowroomLakh: 13.99,
+    variants: [
+      { name: 'Z4 Diesel MT', exShowroom: 16.49 },
+      { name: 'Z6 Diesel AT', exShowroom: 19.29 },
+      { name: 'Z8L Petrol AT', exShowroom: 21.89 },
+      { name: 'Z8L 4XPLOR Diesel AT', exShowroom: 24.89 },
+    ],
+    features: [
+      { title: '203 PS mStallion / mHawk', desc: 'Up to 400 Nm commanding torque built for highways & hills.', icon: 'Gauge' },
+      { title: '4XPLOR Intelligent 4WD', desc: 'Selectable terrain modes with shift-on-fly mechanical lock.', icon: 'Mountain' },
+      { title: 'Penta-Link Suspension', desc: 'Watt’s linkage delivers unmatched ride composure on bad roads.', icon: 'Sliders' },
+      { title: 'Sony 12-Speaker Audio', desc: 'Immersive 3D spatial soundstage with dual-channel subwoofer.', icon: 'Volume2' },
+      { title: 'Built-in Alexa & Adrenox', desc: '70+ connected car controls right from your phone or voice.', icon: 'Cpu' },
+      { title: '5-Star GNCAP Safety', desc: '6 airbags, front/rear cameras & driver drowsiness alert.', icon: 'Shield' },
+    ],
+  },
+  'scorpio-classic': {
+    drivingVideo: '/videos/scorpio-classic-driving.mp4',
+    interiorImage: '/images/interiors/interior-flagship.jpg',
+    interiorCaption: 'Iconic upright command seating with modern dark quilted trim, touchscreen infotainment & rugged durability.',
+    interiorHighlights: ['Diamond-Cut Alloys', '9" Touchscreen Console', 'Captain Seat Option', 'Classic Upright View'],
+    exShowroomLakh: 13.62,
+    variants: [
+      { name: 'S Diesel 7-Seater', exShowroom: 13.62 },
+      { name: 'S Diesel 9-Seater', exShowroom: 13.87 },
+      { name: 'S11 Diesel 7-Seater', exShowroom: 17.42 },
+      { name: 'S11 Captain Seat', exShowroom: 17.50 },
+    ],
+    features: [
+      { title: '2.2L mHawk Diesel', desc: '132 PS & 300 Nm legendary low-end torque & reliability.', icon: 'Gauge' },
+      { title: 'Signature S11 Alloys', desc: 'Large diamond-cut machined gloss-black alloy wheels.', icon: 'Sparkles' },
+      { title: '6-Speed Manual Gearbox', desc: 'Crisp cable-shift transmission tuned for city & highway ease.', icon: 'Sliders' },
+      { title: 'Hydraulic Bonnet Struts', desc: 'Effortless access and classic boxy road intimidation.', icon: 'Compass' },
+      { title: 'Projector Headlamps', desc: 'Crisp low/high beams paired with sharp LED eyebrow DRLs.', icon: 'Zap' },
+      { title: 'Body-on-Frame Grit', desc: 'Tough steel frame proven across India’s harshest terrain.', icon: 'Shield' },
+    ],
+  },
+  thar: {
+    drivingVideo: '/videos/thar-driving.mp4',
+    interiorImage: '/images/interiors/interior-offroad.jpg',
+    interiorCaption: 'Washable adventure-ready cabin with IP54 switches, roof-mounted speakers & true manual 4x4 lever.',
+    interiorHighlights: ['Washable Cabin Floor', 'IP54 Tactile Controls', 'Roof-Mounted Speakers', 'Mechanical 4x4 Lever'],
+    exShowroomLakh: 11.50,
+    variants: [
+      { name: 'AX Opt RWD Diesel', exShowroom: 11.50 },
+      { name: 'LX RWD Petrol AT', exShowroom: 14.10 },
+      { name: 'LX 4x4 Diesel MT', exShowroom: 15.80 },
+      { name: 'LX 4x4 Diesel AT', exShowroom: 17.60 },
+    ],
+    features: [
+      { title: 'True Shift-on-Fly 4x4', desc: 'Low-range transfer case with mechanical locking diff.', icon: 'Mountain' },
+      { title: '226 mm Ground Clearance', desc: 'Clears boulders, ruts & 650 mm river crossings effortlessly.', icon: 'Waves' },
+      { title: 'Drizzle-Resistant Cabin', desc: 'Hose-down interior built for mud, dust & open-top freedom.', icon: 'Compass' },
+      { title: 'Hard Top / Convertible', desc: 'Choose iconic silhouette or pure open-air adventure.', icon: 'Sparkles' },
+      { title: 'Adventure Statistics', desc: 'Live pitch, roll, wheel angle & compass telemetry on screen.', icon: 'Gauge' },
+      { title: '4-Star GNCAP Rated', desc: 'Built-in roll cage, ESP with roll-over mitigation & dual airbags.', icon: 'Shield' },
+    ],
+  },
+  xuv700: {
+    drivingVideo: '/videos/xuv700-driving.mp4',
+    interiorImage: '/images/interiors/interior-flagship.jpg',
+    interiorCaption: 'Seamless dual 10.25" panoramic cockpit, massive Skyroof, leatherette soft-touch cabin & flush door handles.',
+    interiorHighlights: ['Dual 10.25" HD Cockpit', 'Skyroof Sunroof', 'Smart Flush Handles', 'Memory Driver Seat'],
+    exShowroomLakh: 14.49,
+    variants: [
+      { name: 'MX 7-Seater Petrol', exShowroom: 14.49 },
+      { name: 'AX5 Diesel AT', exShowroom: 18.89 },
+      { name: 'AX7 Luxury Diesel AT', exShowroom: 23.19 },
+      { name: 'AX7L AWD Diesel AT', exShowroom: 25.49 },
+    ],
+    features: [
+      { title: '200 PS Turbo Performance', desc: 'Segment-leading mStallion petrol & 450 Nm mHawk diesel.', icon: 'Gauge' },
+      { title: 'Level 2 ADAS + Smart Pilot', desc: 'Adaptive cruise, auto emergency braking & traffic sign assist.', icon: 'Shield' },
+      { title: 'All-Wheel Drive (AWD)', desc: 'Dynamic torque distribution across wet & winding corners.', icon: 'Compass' },
+      { title: 'Ventilated Seats + Memory', desc: '6-way powered driver seat with smart welcome retract.', icon: 'Sparkles' },
+      { title: 'Sony 12-Speaker 3D', desc: 'Rich theater-like acoustics with dedicated center speaker.', icon: 'Volume2' },
+      { title: '5-Star GNCAP Safety', desc: '7 airbags, high-strength steel shell & 360° surround view.', icon: 'Lock' },
+    ],
+  },
+  'xuv-3xo': {
+    drivingVideo: null,
+    interiorImage: '/images/interiors/interior-flagship.jpg',
+    interiorCaption: 'Segment-first panoramic Skyroof, crisp twin 10.25" displays, Harman Kardon audio & soft-touch leatherette dash.',
+    interiorHighlights: ['Largest Skyroof', 'Dual-Zone Climate', 'Harman Kardon Audio', 'Level 2 ADAS'],
+    exShowroomLakh: 7.99,
+    variants: [
+      { name: 'MX1 Turbo Petrol', exShowroom: 7.99 },
+      { name: 'AX5 Turbo AT', exShowroom: 12.69 },
+      { name: 'AX7 TGDi Petrol AT', exShowroom: 14.49 },
+      { name: 'AX7L Diesel AMT', exShowroom: 15.56 },
+    ],
+    features: [
+      { title: '4.5s 0–60 km/h Sprint', desc: 'Punchy 131 PS TGDi turbo petrol engineered for city thrills.', icon: 'Gauge' },
+      { title: 'Level 2 ADAS Safety', desc: 'Rare compact-SUV radar + camera autonomous suite.', icon: 'Shield' },
+      { title: 'Segment-Largest Skyroof', desc: 'Floods the minimalist dark cabin with open twilight views.', icon: 'Sparkles' },
+      { title: '65W Fast USB-C Charging', desc: 'Keep phones and laptops topped up on the move.', icon: 'Zap' },
+      { title: 'Harman Kardon 7-Speaker', desc: 'Custom amplifier & subwoofer tuned specifically for the cabin.', icon: 'Volume2' },
+      { title: '360° Surround Camera', desc: 'Blind-view monitor directly inside the digital instrument cluster.', icon: 'Compass' },
+    ],
+  },
+  bolero: {
+    drivingVideo: null,
+    interiorImage: '/images/interiors/interior-offroad.jpg',
+    interiorCaption: 'Practical, indestructible utility cabin with durable easy-clean upholstery & digital instrument cluster.',
+    interiorHighlights: ['Digital Cluster', '7-Seater Utility', 'Easy-Clean Interior', 'High Visibility'],
+    exShowroomLakh: 9.79,
+    variants: [
+      { name: 'B4 Diesel MT', exShowroom: 9.79 },
+      { name: 'B6 Diesel MT', exShowroom: 10.00 },
+      { name: 'B6 Opt Diesel MT', exShowroom: 10.91 },
+    ],
+    features: [
+      { title: 'mHawk75 Torque Engine', desc: '210 Nm rugged diesel pulling power across steep inclines.', icon: 'Gauge' },
+      { title: 'Steel Body-on-Frame', desc: 'Decades-proven durability designed to outlast tough roads.', icon: 'Shield' },
+      { title: 'High Ground Clearance', desc: 'Confident rural, highway & monsoon versatility.', icon: 'Mountain' },
+      { title: 'Static Bending Lamps', desc: 'Extra corner illumination on unlit dark mountain turns.', icon: 'Zap' },
+      { title: 'Digital Instrument Pod', desc: 'Clean readout for distance-to-empty, gear & fuel economy.', icon: 'Monitor' },
+      { title: 'Dual Airbags & ABS', desc: 'Essential safety built solidly into every variant.', icon: 'Lock' },
+    ],
+  },
+  'bolero-neo': {
+    drivingVideo: null,
+    interiorImage: '/images/interiors/interior-offroad.jpg',
+    interiorCaption: 'Modernized Italian-styled dark interior with arm-rest seating, cruise control & crisp touchscreen.',
+    interiorHighlights: ['Cruise Control', 'Eco Mode', 'Armrest Comfort', '7-Seater Versatility'],
+    exShowroomLakh: 9.95,
+    variants: [
+      { name: 'N4 Diesel MT', exShowroom: 9.95 },
+      { name: 'N8 Diesel MT', exShowroom: 10.69 },
+      { name: 'N10 Diesel MT', exShowroom: 11.49 },
+      { name: 'N10 Opt (MTT) Diesel', exShowroom: 12.15 },
+    ],
+    features: [
+      { title: 'Multi-Terrain Tech (MTT)', desc: 'Mechanical locking differential tackles slush & loose gravel.', icon: 'Mountain' },
+      { title: '3rd-Gen Hydroformed Chassis', desc: 'Shared architecture with Scorpio for superior rigidity.', icon: 'Compass' },
+      { title: '100 PS mHawk100 Diesel', desc: '260 Nm low-rpm grunt with Eco mode efficiency.', icon: 'Gauge' },
+      { title: 'Cruise Control & ESS', desc: 'Relaxed highway cruising with micro-hybrid start-stop.', icon: 'Sliders' },
+      { title: '7" Touchscreen Infotainment', desc: 'Simple Bluetooth & connected trip information hub.', icon: 'Monitor' },
+      { title: 'ISOFIX & Corner Braking', desc: 'Dual airbags, ABS with EBD & rear parking sensors.', icon: 'Shield' },
+    ],
+  },
+};
+
+export function calculateOnRoadBreakdown(exShowroomLakh, city, isEv = false) {
+  const rtoPct = isEv ? city.evRtoPct : city.rtoPct;
+  const rto = Number((exShowroomLakh * rtoPct).toFixed(2));
+  const insurance = Number((exShowroomLakh * city.insurancePct).toFixed(2));
+  const tcs = exShowroomLakh >= 10 ? Number((exShowroomLakh * 0.01).toFixed(2)) : 0;
+  const charges = 0.04; // FASTag + Registration handling
+  const total = Number((exShowroomLakh + rto + insurance + tcs + charges).toFixed(2));
+  return { exShowroom: exShowroomLakh, rto, insurance, tcs, charges, total };
+}

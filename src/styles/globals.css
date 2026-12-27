@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #08090b;
+    --bg-charcoal: #111317;
+    --bg-graphite: #191c22;
+    --silver-bright: #e8ecf2;
+    --silver-mid: #9ba3b0;
+    --silver-muted: #5d6470;
+    --accent-red: #d91e2a;
+    --accent-red-glow: rgba(217, 30, 42, 0.35);
+    --dynamic-accent: #d91e2a;
+    --dynamic-glow: rgba(217, 30, 42, 0.25);
+
+    --font-display: 'Barlow Condensed', 'Space Grotesk', system-ui, sans-serif;
+    --font-heading: 'Space Grotesk', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+  }
+
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--silver-bright);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--silver-bright);
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Oversized metallic hero typography */
+.metallic-type {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(210, 218, 228, 0.78) 42%,
+    rgba(112, 122, 136, 0.34) 76%,
+    rgba(16, 18, 22, 0.08) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55));
+}
+
+/* Subtle chrome sheen animation on Twin Peaks logo */
+@keyframes chromeSweep {
+  0% {
+    transform: translateX(-160%) skewX(-22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.7;
+  }
+  42% {
+    opacity: 0.15;
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.chrome-sheen-anim {
+  animation: chromeSweep 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Showroom metallic gloss boost for hero vehicle photography */
+.car-gloss {
+  filter: contrast(1.15) saturate(1.16) brightness(1.08);
+}
+
+/* Diagonal softbox reflection gliding smoothly across the vehicle body */
+@keyframes carShowroomSweep {
+  0% {
+    transform: translateX(-120%) skewX(-24deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  52% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateX(220%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.car-shine-sweep {
+  animation: carShowroomSweep 6.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Atmospheric drifting fog */
+@keyframes fogDriftSlow {
+  0% {
+    transform: translate3d(-4%, 0, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(4%, -1.5%, 0) scale(1.1);
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0) scale(1.06);
+  }
+}
+
+@keyframes fogDriftReverse {
+  0% {
+    transform: translate3d(5%, 0, 0) scale(1.08);
+  }
+  50% {
+    transform: translate3d(-4%, 1%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(5%, 0, 0) scale(1.08);
+  }
+}
+
+.fog-layer-1 {
+  animation: fogDriftSlow 22s ease-in-out infinite;
+}
+
+.fog-layer-2 {
+  animation: fogDriftReverse 28s ease-in-out infinite;
+}
+
+/* Subtle film grain texture for cinematic realism */
+.cinema-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 3px 3px;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+/* Custom thin horizontal scrollbar for selector on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Hairline metallic border */
+.hairline-border {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hairline-border-top {
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.hairline-border-bottom {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* Swiper custom overrides */
+.swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.35) !important;
+  opacity: 1 !important;
+}
+.swiper-pagination-bullet-active {
+  background: var(--dynamic-accent) !important;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
