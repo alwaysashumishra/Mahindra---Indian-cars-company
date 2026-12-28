@@ -33,7 +33,7 @@ export function LineupShowcase() {
   return (
     <section
       id="showcase"
-      className="relative w-full overflow-hidden bg-[#08090b] py-24 md:py-32"
+      className="relative w-full overflow-hidden bg-[#08090b] py-16 sm:py-24 md:py-32"
     >
       {/* Subtle Ambient Accent Glow Behind Header */}
       <div
@@ -42,7 +42,7 @@ export function LineupShowcase() {
         style={{ backgroundColor: activeVehicle.accentColor }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-6 sm:px-8 md:px-12">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12">
         {/* Heading + Navigation Arrows */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
           <div>
@@ -110,11 +110,12 @@ export function LineupShowcase() {
           modules={[Navigation, FreeMode]}
           navigation={{ prevEl: '.lineup-prev', nextEl: '.lineup-next' }}
           freeMode
-          spaceBetween={20}
-          slidesPerView={1.12}
+          spaceBetween={16}
+          slidesPerView={1.08}
           onProgress={(_, p) => setProgress(p)}
           breakpoints={{
-            640: { slidesPerView: 1.9, spaceBetween: 22 },
+            540: { slidesPerView: 1.55, spaceBetween: 18 },
+            768: { slidesPerView: 2.1, spaceBetween: 20 },
             1024: { slidesPerView: 2.85, spaceBetween: 24 },
             1280: { slidesPerView: 3.18, spaceBetween: 26 },
           }}
@@ -192,9 +193,9 @@ export function LineupShowcase() {
                   </div>
 
                   {/* Card Editorial Footer */}
-                  <div className="flex items-end justify-between gap-4 px-5 py-5">
+                  <div className="flex items-end justify-between gap-3 sm:gap-4 px-4 py-4 sm:px-5 sm:py-5">
                     <div className="min-w-0">
-                      <h3 className="truncate font-display text-[28px] sm:text-[32px] font-bold uppercase leading-none tracking-wide text-white">
+                      <h3 className="truncate font-display text-[24px] sm:text-[32px] font-bold uppercase leading-none tracking-wide text-white">
                         {v.name}
                       </h3>
 

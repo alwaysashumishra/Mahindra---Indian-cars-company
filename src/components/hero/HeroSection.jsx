@@ -61,7 +61,7 @@ export function HeroSection() {
     <section
       id="hero"
       ref={heroRef}
-      className="relative flex h-[100dvh] min-h-[680px] w-full flex-col justify-between overflow-hidden bg-[#08090b]"
+      className="relative flex h-[100svh] min-h-[580px] sm:h-[100dvh] sm:min-h-[680px] w-full flex-col justify-between overflow-hidden bg-[#08090b]"
     >
       {/* Layer 1: Background Photographic Environment + Vehicle */}
       <AnimatePresence mode="sync" custom={direction}>
@@ -84,12 +84,12 @@ export function HeroSection() {
             x: direction > 0 ? -42 : 42,
           }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 z-0 will-change-transform"
+          className="hidden sm:block absolute inset-0 z-0 will-change-transform"
         >
           <div
             className="h-full w-full will-change-transform transition-transform duration-150 ease-out"
             style={{
-              transform: `translate3d(${parallax.x * -14}px, ${parallax.y * -8}px, 0) scale(1.045)`,
+              transform: `translate3d(${parallax.x * -14}px, ${parallax.y * -8}px, 0) scale(1.01)`,
             }}
           >
             <img
@@ -101,6 +101,69 @@ export function HeroSection() {
           </div>
         </motion.div>
       </AnimatePresence>
+
+      {/* Mobile Dedicated Full-Width Uncropped Vehicle Stage (100svh pure hero, seamless bg blend) */}
+      <div className="sm:hidden relative z-10 flex flex-1 flex-col items-center justify-center pt-20 pb-8 px-0">
+        {/* Soft matching ambient aura tying photo sky/mood into #08090b canvas */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 transition-all duration-700"
+          style={{ background: vehicle.ambientBg, opacity: 0.65 }}
+        />
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`${vehicle.id}-mobile`}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 flex w-full flex-col items-center"
+          >
+            <div className="mb-3 flex flex-col items-center px-4 text-center">
+              <span className="mb-2 inline-flex items-center gap-2.5 text-[9.5px] font-medium uppercase tracking-[0.34em] text-white/65">
+                <span className="h-[1px] w-5" style={{ backgroundColor: vehicle.accentColor }} />
+                {vehicle.subtitle}
+                <span className="h-[1px] w-5" style={{ backgroundColor: vehicle.accentColor }} />
+              </span>
+              <h1 className="metallic-type font-display text-[clamp(3.1rem,15vw,4.8rem)] font-bold uppercase leading-[0.86] tracking-[-0.02em] select-none">
+                {vehicle.displayTitle}
+              </h1>
+            </div>
+
+            <div
+              className="relative w-full aspect-[16/10] overflow-hidden"
+              style={{
+                WebkitMaskImage:
+                  'linear-gradient(to bottom, transparent 0%, #000 22%, #000 76%, transparent 100%)',
+                maskImage:
+                  'linear-gradient(to bottom, transparent 0%, #000 22%, #000 76%, transparent 100%)',
+              }}
+            >
+              <img
+                src={vehicle.image}
+                alt={`Mahindra ${vehicle.name}`}
+                className="car-gloss h-full w-full object-cover object-center select-none"
+                draggable={false}
+              />
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#08090b] via-[#08090b]/45 to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#08090b] via-[#08090b]/55 to-transparent" />
+              <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#08090b]/70 to-transparent" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#08090b]/70 to-transparent" />
+            </div>
+
+            <p className="mt-4 px-6 text-center text-xs font-light tracking-wide text-white/60">
+              {vehicle.tagline}
+            </p>
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Minimal Mobile Scroll Indicator */}
+        <div className="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[9px] font-medium uppercase tracking-[0.3em] text-white/40">
+          <span>Scroll</span>
+          <span className="h-6 w-[1px] bg-gradient-to-b from-white/45 to-transparent" />
+        </div>
+      </div>
 
       {/* Layer 1.5: Showroom Specular Rim Light & Moving Gloss Sweep on Car Body */}
       <div
@@ -130,25 +193,25 @@ export function HeroSection() {
         />
       </div>
 
-      {/* Layer 2: Dynamic Atmospheric Color Wash & Vignette */}
+      {/* Layer 2: Dynamic Atmospheric Color Wash & Vignette (lighter on mobile so cars stay crystal clear) */}
       <div
-        className="pointer-events-none absolute inset-0 z-10 transition-all duration-700"
+        className="pointer-events-none hidden sm:block absolute inset-0 z-10 transition-all duration-700"
         style={{ background: vehicle.ambientBg, opacity: 0.34 }}
       />
-      <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-[#08090b]/78 via-transparent to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[16] h-[30vh] bg-gradient-to-t from-[#08090b] via-[#08090b]/60 to-transparent" />
-      <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#08090b]/65 via-transparent to-[#08090b]/65" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[26%] sm:h-[40%] bg-gradient-to-b from-[#08090b]/70 via-[#08090b]/20 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[16] h-[16%] sm:h-[30vh] bg-gradient-to-t from-[#08090b] via-[#08090b]/45 to-transparent" />
+      <div className="pointer-events-none hidden sm:block absolute inset-0 z-10 bg-gradient-to-r from-[#08090b]/65 via-transparent to-[#08090b]/65" />
 
-      {/* Layer 3: Drifting Volumetric Fog Layers */}
+      {/* Layer 3: Drifting Volumetric Fog Layers (desktop/tablet so mobile stays crisp) */}
       <div
-        className="fog-layer-1 pointer-events-none absolute -bottom-12 left-[-15%] right-[-15%] z-10 h-[44vh]"
+        className="fog-layer-1 pointer-events-none hidden sm:block absolute -bottom-12 left-[-15%] right-[-15%] z-10 h-[44vh]"
         style={{
           background: `radial-gradient(ellipse 65% 55% at 50% 70%, ${vehicle.fogTint} 0%, transparent 72%)`,
           filter: 'blur(36px)',
         }}
       />
       <div
-        className="fog-layer-2 pointer-events-none absolute top-[18%] left-[-10%] right-[-10%] z-10 h-[36vh]"
+        className="fog-layer-2 pointer-events-none hidden sm:block absolute top-[18%] left-[-10%] right-[-10%] z-10 h-[36vh]"
         style={{
           background: `radial-gradient(ellipse 55% 45% at 45% 50%, ${vehicle.fogTint} 0%, transparent 74%)`,
           filter: 'blur(42px)',
@@ -156,13 +219,13 @@ export function HeroSection() {
         }}
       />
 
-      {/* Film grain overlay */}
-      <div className="cinema-grain absolute inset-0 z-10" />
+      {/* Film grain overlay (subtle desktop only) */}
+      <div className="cinema-grain hidden sm:block absolute inset-0 z-10" />
 
-      {/* Layer 4: Oversized Metallic Typography Behind Vehicle Horizon */}
+      {/* Layer 4: Oversized Metallic Typography Behind Vehicle Horizon (desktop/tablet) */}
       <div
         ref={introTitleRef}
-        className="pointer-events-none absolute inset-x-0 top-[14vh] sm:top-[13vh] md:top-[12vh] z-20 flex flex-col items-center justify-center px-4 text-center will-change-transform"
+        className="pointer-events-none hidden sm:flex absolute inset-x-0 top-[13vh] md:top-[12vh] z-20 flex-col items-center justify-center px-4 text-center will-change-transform"
         style={{
           transform: `translate3d(${parallax.x * 20}px, ${parallax.y * 10}px, 0)`,
         }}
@@ -188,7 +251,7 @@ export function HeroSection() {
               />
             </span>
 
-            <h1 className="metallic-type font-display text-[clamp(4.4rem,15.5vw,14.5rem)] font-bold uppercase leading-[0.82] tracking-[-0.02em] select-none mix-blend-screen">
+            <h1 className="metallic-type font-display text-[clamp(2.9rem,13.8vw,14.5rem)] font-bold uppercase leading-[0.84] sm:leading-[0.82] tracking-[-0.02em] select-none mix-blend-screen max-w-full">
               {vehicle.displayTitle}
             </h1>
           </motion.div>

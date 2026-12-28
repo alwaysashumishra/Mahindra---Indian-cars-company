@@ -75,7 +75,7 @@ export function VehicleDetailPage() {
   return (
     <main className="min-h-screen w-full overflow-x-hidden bg-[#08090b] text-white">
       {/* 1. CINEMATIC FULL-SCREEN HERO STAGE */}
-      <section className="relative h-[100dvh] min-h-[680px] w-full overflow-hidden bg-[#050608]">
+      <section className="relative h-[100dvh] min-h-[580px] sm:min-h-[680px] w-full overflow-hidden bg-[#050608]">
         {/* Real driving video when dropped into public/videos/<id>.mp4, else smooth motion visual */}
         {details.drivingVideo ? (
           <video
@@ -150,26 +150,26 @@ export function VehicleDetailPage() {
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="absolute left-6 sm:left-10 md:left-14 top-24 z-30 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/50 backdrop-blur-xl px-4 py-2 text-[10px] font-medium uppercase tracking-[0.22em] text-white/85 hover:bg-white hover:text-black transition-all cursor-pointer"
+          className="absolute left-4 sm:left-10 md:left-14 top-20 sm:top-24 z-30 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/50 backdrop-blur-xl px-3.5 sm:px-4 py-1.5 sm:py-2 text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.2em] sm:tracking-[0.22em] text-white/85 hover:bg-white hover:text-black transition-all cursor-pointer"
         >
           <ArrowLeft size={13} />
           <span>Lineup</span>
         </button>
 
         {/* Bottom Docked Glass Telemetry Command Bar */}
-        <div className="absolute inset-x-0 bottom-8 sm:bottom-12 z-20 mx-auto max-w-[1440px] px-6 sm:px-8 md:px-12">
+        <div className="absolute inset-x-0 bottom-6 sm:bottom-12 z-20 mx-auto max-w-[1440px] px-4 sm:px-8 md:px-12">
           {/* Oversized Model Title */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-6"
+            className="mb-4 sm:mb-6"
           >
-            <div className="flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.34em] text-white/70">
-              <span className="h-[1px] w-7" style={{ backgroundColor: vehicle.accentColor }} />
+            <div className="flex items-center gap-3 text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.3em] sm:tracking-[0.34em] text-white/70">
+              <span className="h-[1px] w-6 sm:w-7" style={{ backgroundColor: vehicle.accentColor }} />
               {vehicle.subtitle} · {vehicle.year}
             </div>
-            <h1 className="mt-2 metallic-type font-display text-[clamp(3.8rem,10.5vw,8.8rem)] font-bold uppercase leading-[0.82] tracking-tight">
+            <h1 className="mt-2 metallic-type font-display text-[clamp(2.9rem,11vw,8.8rem)] font-bold uppercase leading-[0.84] sm:leading-[0.82] tracking-tight">
               {vehicle.displayTitle}
             </h1>
           </motion.div>
@@ -179,10 +179,10 @@ export function VehicleDetailPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.14 }}
-            className="rounded-3xl border border-white/15 bg-black/62 backdrop-blur-2xl px-6 sm:px-8 py-5 shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
+            className="rounded-2xl sm:rounded-3xl border border-white/15 bg-black/62 backdrop-blur-2xl px-4 sm:px-8 py-4 sm:py-5 shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
           >
             {/* Key Telemetry Numbers */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-8">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-8">
               {[
                 { label: 'Power', value: vehicle.specs.power },
                 { label: 'Torque', value: vehicle.specs.torque },
@@ -357,7 +357,7 @@ export function VehicleDetailPage() {
                     key={variant.name}
                     type="button"
                     onClick={() => setVariantState({ vehicleId: vehicle.id, idx })}
-                    className={`group flex items-center justify-between gap-4 rounded-2xl border px-6 py-5 text-left transition-all cursor-pointer ${
+                    className={`group flex items-center justify-between gap-3 sm:gap-4 rounded-2xl border px-4 py-4 sm:px-6 sm:py-5 text-left transition-all cursor-pointer ${
                       isSelected
                         ? 'border-white/40 bg-white/[0.08] shadow-[0_14px_40px_rgba(0,0,0,0.45)]'
                         : 'border-white/[0.08] bg-white/[0.02] hover:border-white/25'
@@ -373,16 +373,16 @@ export function VehicleDetailPage() {
                         {isSelected && <Check size={11} strokeWidth={3} className="text-white" />}
                       </span>
                       <div>
-                        <div className="font-heading text-base sm:text-lg font-semibold text-white">
+                        <div className="font-heading text-sm sm:text-lg font-semibold text-white">
                           {vehicle.name} {variant.name}
                         </div>
-                        <div className="mt-0.5 text-[10px] uppercase tracking-[0.2em] text-white/45">
+                        <div className="mt-0.5 text-[9.5px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.2em] text-white/45">
                           Ex-Showroom · {selectedCity.name}
                         </div>
                       </div>
                     </div>
 
-                    <div className="font-heading text-lg font-semibold text-white shrink-0">
+                    <div className="font-heading text-sm sm:text-lg font-semibold text-white shrink-0 tabular-nums">
                       ₹{variant.exShowroom.toFixed(2)} L
                     </div>
                   </button>
@@ -399,13 +399,13 @@ export function VehicleDetailPage() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.25 }}
-                  className="rounded-3xl border border-white/15 bg-gradient-to-b from-white/[0.05] to-white/[0.02] backdrop-blur-2xl p-7 sm:p-8 flex flex-col gap-5"
+                  className="rounded-3xl border border-white/15 bg-gradient-to-b from-white/[0.05] to-white/[0.02] backdrop-blur-2xl p-5 sm:p-8 flex flex-col gap-5"
                 >
                   <div>
                     <span className="text-[10px] uppercase tracking-[0.26em] text-white/45">
                       Estimated On-Road · {selectedCity.name}
                     </span>
-                    <div className="mt-2 font-display text-6xl font-bold leading-none text-white tabular-nums">
+                    <div className="mt-2 font-display text-5xl sm:text-6xl font-bold leading-none text-white tabular-nums">
                       ₹{price.total.toFixed(2)}{' '}
                       <span className="text-2xl font-medium text-white/55">Lakh</span>
                     </div>

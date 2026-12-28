@@ -90,18 +90,18 @@ export function ElectricChargingSection() {
     <section
       id="electric"
       ref={sectionRef}
-      className="relative w-full overflow-hidden bg-[#08090b] py-24 md:py-32"
+      className="relative w-full overflow-hidden bg-[#08090b] py-16 sm:py-24 md:py-32"
     >
-      {/* Full-Bleed Photorealistic Charging Hub Background */}
+      {/* Full-Bleed Photorealistic Charging Hub Background (desktop/tablet) */}
       <img
         src="/images/ev-charging-station.jpg"
         alt="Mahindra Electric SUV plugged in at futuristic DC fast charging station"
         loading="lazy"
-        className="car-gloss absolute inset-0 h-full w-full object-cover object-[70%_58%] opacity-85"
+        className="car-gloss hidden lg:block absolute inset-0 h-full w-full object-cover object-[70%_58%] opacity-85"
       />
 
       {/* Seamless Dark Gradients for Editorial Readability */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#08090b] via-[#08090b]/72 to-transparent" />
+      <div className="pointer-events-none hidden lg:block absolute inset-0 bg-gradient-to-r from-[#08090b] via-[#08090b]/72 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#08090b] to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#08090b] to-transparent" />
 
@@ -117,9 +117,30 @@ export function ElectricChargingSection() {
 
       <div
         id="discover"
-        className="relative z-10 mx-auto max-w-[1440px] px-6 sm:px-8 md:px-12"
+        className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 md:px-12"
       >
-        <div className="max-w-[540px] flex flex-col items-start gap-6">
+        {/* Clean Mobile/Tablet Framed Charging Station Visual (shows full plugged-in BE 6 + charger!) */}
+        <div className="relative mb-8 overflow-hidden rounded-2xl border border-white/10 lg:hidden">
+          <img
+            src="/images/ev-charging-station.jpg"
+            alt="Mahindra BE 6 plugged into DC fast charging station"
+            loading="lazy"
+            className="car-gloss aspect-[16/10] w-full object-cover object-[68%_58%]"
+          />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#08090b] to-transparent" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute h-3 w-3 rounded-full bg-[#56c7e8]"
+            style={{
+              left: '80.5%',
+              top: '57%',
+              boxShadow: '0 0 18px 5px rgba(86,199,232,0.85)',
+              opacity: isCharging ? 1 : 0.25,
+            }}
+          />
+        </div>
+
+        <div className="w-full lg:max-w-[540px] flex flex-col items-start gap-5 sm:gap-6">
             <span className="ev-reveal inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.34em] text-[#56c7e8]">
               <span className="h-[1px] w-7 bg-[#56c7e8]" />
               INGLO Fast Charge · Plug &amp; Go
@@ -185,7 +206,7 @@ export function ElectricChargingSection() {
             </div>
           {/* Live Floating Charging Telemetry HUD (stacked cleanly on left so car + charger stay fully visible) */}
           <div className="ev-reveal w-full flex flex-col gap-3 mt-1">
-            <div className="rounded-3xl border border-white/15 bg-black/62 backdrop-blur-2xl p-6 sm:p-7 shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
+            <div className="rounded-3xl border border-white/15 bg-black/62 backdrop-blur-2xl p-5 sm:p-7 shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
               {/* HUD Header */}
               <div className="flex items-center justify-between gap-4 pb-5 border-b border-white/10">
                 <div className="flex items-center gap-2.5">
@@ -239,7 +260,7 @@ export function ElectricChargingSection() {
                   <div className="text-[10px] uppercase tracking-[0.24em] text-white/45">
                     Battery Level
                   </div>
-                  <div className="mt-1 flex items-baseline gap-1 font-display text-6xl sm:text-7xl font-bold leading-none text-white tabular-nums">
+                  <div className="mt-1 flex items-baseline gap-1 font-display text-5xl sm:text-7xl font-bold leading-none text-white tabular-nums">
                     {soc}
                     <span className="text-2xl text-[#56c7e8]">%</span>
                   </div>

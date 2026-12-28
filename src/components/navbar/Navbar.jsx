@@ -49,13 +49,13 @@ export function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? 'py-3.5 bg-gradient-to-b from-[#08090b]/82 via-[#08090b]/45 to-transparent backdrop-blur-[6px]'
-            : 'py-6 bg-transparent'
+            ? 'py-3 sm:py-3.5 bg-gradient-to-b from-[#08090b]/86 via-[#08090b]/50 to-transparent backdrop-blur-[6px]'
+            : 'py-4 sm:py-6 bg-transparent'
         }`}
       >
         <nav
           aria-label="Primary navigation"
-          className="mx-auto grid w-full max-w-[1680px] grid-cols-3 items-center px-6 md:px-10 lg:px-14"
+          className="mx-auto grid w-full max-w-[1680px] grid-cols-3 items-center px-4 sm:px-6 md:px-10 lg:px-14"
         >
           {/* Left Navigation */}
           <div className="hidden lg:flex items-center gap-8 xl:gap-10 justify-self-start">
@@ -126,7 +126,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setTestDriveOpen(true)}
-              className="text-[10px] font-medium uppercase tracking-[0.18em] text-white/90 hover:text-white border-b border-white/40 pb-0.5"
+              className="whitespace-nowrap text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.14em] sm:tracking-[0.18em] text-white/90 hover:text-white border-b border-white/40 pb-0.5 cursor-pointer"
             >
               Test Drive
             </button>

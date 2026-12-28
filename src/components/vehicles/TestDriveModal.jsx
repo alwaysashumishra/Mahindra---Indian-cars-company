@@ -42,7 +42,7 @@ export function TestDriveModal() {
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl border border-white/15 bg-[#0c0e12] p-7 sm:p-10 shadow-2xl"
+            className="relative w-full max-w-xl max-h-[90dvh] overflow-y-auto border border-white/15 bg-[#0c0e12] p-6 sm:p-10 shadow-2xl rounded-2xl"
           >
             <button
               type="button"
