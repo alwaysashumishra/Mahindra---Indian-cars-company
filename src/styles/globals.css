@@ -22,14 +22,13 @@
     background-color: var(--bg-obsidian);
     color: var(--silver-bright);
     font-family: var(--font-body);
-    overflow-x: hidden;
-    scroll-behavior: auto;
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--bg-obsidian);
     color: var(--silver-bright);
-    overflow-x: hidden;
+    overflow-x: clip;
     min-height: 100dvh;
   }
 
