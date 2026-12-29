@@ -130,7 +130,7 @@ export function MahindraPreloader({ onComplete }) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.03 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#050608] select-none"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#000000] select-none"
         >
           {/* Canvas Metallic Sparks converging toward the logo */}
           <canvas
@@ -139,16 +139,16 @@ export function MahindraPreloader({ onComplete }) {
             className="pointer-events-none absolute inset-0 h-full w-full"
           />
 
-          {/* Soft Radial Ambient Glow Behind Emblem */}
+          {/* Subtle Dark-Contrast Rim Glow Behind Emblem */}
           <motion.div
             aria-hidden="true"
-            initial={{ scale: 0.6, opacity: 0 }}
-            animate={{ scale: [0.85, 1.12, 1], opacity: [0.25, 0.55, 0.38] }}
+            initial={{ scale: 0.7, opacity: 0 }}
+            animate={{ scale: [0.9, 1.08, 1], opacity: [0.1, 0.22, 0.14] }}
             transition={{ duration: 2.2, ease: 'easeInOut' }}
-            className="pointer-events-none absolute h-[320px] w-[320px] sm:h-[420px] sm:w-[420px] rounded-full blur-[95px]"
+            className="pointer-events-none absolute h-[280px] w-[280px] sm:h-[360px] sm:w-[360px] rounded-full blur-[100px]"
             style={{
               background:
-                'radial-gradient(circle, rgba(220,230,245,0.28) 0%, rgba(217,30,42,0.14) 48%, transparent 74%)',
+                'radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 50%, transparent 72%)',
             }}
           />
 
